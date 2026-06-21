@@ -22,6 +22,7 @@ body {
     background-color: var(--dark-bg);
     color: var(--text-light);
     line-height: 1.6;
+    -webkit-text-size-adjust: 100%; /* Evita cambios raros de font en iOS */
 }
 
 .container {
@@ -35,12 +36,13 @@ body {
 .hero {
     position: relative;
     background: url('https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&q=80&w=1200') no-repeat center center/cover;
-    height: 70vh;
+    min-height: 75vh;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     color: white;
+    padding: 3rem 0;
 }
 
 .hero .overlay {
@@ -56,7 +58,7 @@ body {
     position: relative;
     z-index: 2;
     max-width: 800px;
-    padding: 0 1rem;
+    padding: 0 1.5rem;
 }
 
 .tagline {
@@ -73,28 +75,37 @@ body {
     font-weight: 700;
     letter-spacing: 4px;
     line-height: 1;
-    margin-bottom: 1rem;
+    margin-bottom: 1.2rem;
     text-shadow: 2px 4px 10px rgba(0,0,0,0.7);
 }
 
 .hero-subtitle {
     font-size: 1.1rem;
     color: #e4e4e7;
-    margin-bottom: 2rem;
+    margin-bottom: 2.5rem;
     font-weight: 300;
 }
 
 /* Buttons */
+.hero-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+}
+
 .btn {
     display: inline-block;
-    padding: 0.8rem 2rem;
+    width: 100%;
+    max-width: 280px;
+    padding: 1rem 2rem;
     font-weight: 600;
     text-decoration: none;
     border-radius: 30px;
     transition: all 0.3s ease;
-    margin: 0.5rem;
     text-transform: uppercase;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
+    text-align: center;
 }
 
 .btn-primary {
@@ -122,38 +133,38 @@ body {
 /* Info Bar */
 .info-bar {
     background-color: #16161d;
-    display: flex;
-    justify-content: space-around;
-    flex-wrap: wrap;
-    padding: 1.5rem 1rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 2rem 1.5rem;
     border-bottom: 2px solid #27272a;
 }
 
 .info-item {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    margin: 0.5rem 1rem;
+    gap: 1.2rem;
 }
 
 .info-item .icon {
-    font-size: 2rem;
+    font-size: 2.2rem;
 }
 
 .info-item strong {
     display: block;
     color: var(--primary-color);
+    font-size: 1.1rem;
 }
 
 .info-item p {
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     color: var(--text-muted);
 }
 
 /* Section Common Elements */
 .section-title {
     font-family: var(--title-font);
-    font-size: 3rem;
+    font-size: 2.5rem;
     letter-spacing: 2px;
     margin-bottom: 2rem;
     color: #fff;
@@ -163,12 +174,12 @@ body {
 
 .section-title span {
     font-family: var(--body-font);
-    font-size: 1rem;
+    font-size: 0.95rem;
     color: var(--text-muted);
     display: block;
     font-weight: 300;
     letter-spacing: 0;
-    margin-top: 0.2rem;
+    margin-top: 0.4rem;
 }
 
 .text-center {
@@ -184,14 +195,14 @@ body {
 
 .promos-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: 1fr;
     gap: 1.5rem;
 }
 
 .promo-card {
     background-color: var(--card-bg);
     border: 1px solid #27272a;
-    padding: 2rem 1.5rem;
+    padding: 2.5rem 1.5rem;
     border-radius: 12px;
     text-align: center;
     position: relative;
@@ -199,15 +210,10 @@ body {
     transition: transform 0.3s ease;
 }
 
-.promo-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--primary-color);
-}
-
 .promo-badge {
     position: absolute;
-    top: 10px;
-    right: -30px;
+    top: 15px;
+    right: -35px;
     background-color: var(--accent-red);
     color: white;
     font-size: 0.75rem;
@@ -217,20 +223,20 @@ body {
 }
 
 .promo-card h3 {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
     margin-bottom: 0.5rem;
     color: var(--primary-color);
 }
 
 .promo-desc {
     color: var(--text-muted);
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     margin-bottom: 1.5rem;
 }
 
 .promo-price {
     font-family: var(--title-font);
-    font-size: 2.2rem;
+    font-size: 2.5rem;
     color: #fff;
 }
 
@@ -240,12 +246,12 @@ body {
 }
 
 .menu-category {
-    margin-bottom: 4rem;
+    margin-bottom: 3rem;
 }
 
 .category-title {
     font-family: var(--title-font);
-    font-size: 2rem;
+    font-size: 1.8rem;
     color: var(--secondary-color);
     margin-bottom: 1.5rem;
     border-bottom: 1px solid #27272a;
@@ -253,76 +259,93 @@ body {
 }
 
 .sub-category-title {
-    font-size: 1.3rem;
-    margin: 2.5rem 0 1rem 0;
+    font-size: 1.2rem;
+    margin: 2.5rem 0 1.2rem 0;
     color: var(--primary-color);
+    line-height: 1.3;
 }
 
-/* Menu Table Styles */
+/* Menu Table - Optimizada para Móvil */
 .table-responsive {
-    overflow-x: auto;
     margin-bottom: 2rem;
 }
 
 .menu-table {
     width: 100%;
     border-collapse: collapse;
-    text-align: left;
     background-color: #16161d;
     border-radius: 8px;
     overflow: hidden;
 }
 
-.menu-table th, .menu-table td {
-    padding: 1rem 1.5rem;
-    border-bottom: 1px solid #27272a;
+/* Transformamos la tabla en bloques responsivos en pantallas chicas */
+.menu-table, .menu-table thead, .menu-table tbody, .menu-table th, .menu-table td, .menu-table tr {
+    display: block;
 }
 
-.menu-table th {
-    background-color: #22222b;
-    color: var(--primary-color);
-    text-transform: uppercase;
-    font-size: 0.9rem;
-    letter-spacing: 1px;
+.menu-table thead tr {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
 }
 
-.menu-table tr:hover {
-    background-color: #1e1e26;
+.menu-table tr {
+    border: 1px solid #27272a;
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+    background-color: #16161d;
+    border-radius: 8px;
 }
 
-.table-sizes th, .table-sizes td {
-    text-align: center;
+.menu-table td {
+    border: none;
+    border-bottom: 1px dashed #27272a;
+    position: relative;
+    padding-left: 50%;
+    text-align: right;
+    font-size: 0.95rem;
 }
 
-.table-sizes th:first-child, .table-sizes td:first-child {
+.menu-table td:last-child {
+    border-bottom: none;
+}
+
+/* Inyectamos los títulos de las columnas usando el orden de tus datos */
+.menu-table td::before {
+    position: absolute;
+    left: 1rem;
+    width: 45%;
     text-align: left;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* Tabla 1: Sánguches */
+.menu-category:nth-of-type(1) .menu-table td:nth-of-type(1)::before { content: "Variedad"; }
+.menu-category:nth-of-type(1) .menu-table td:nth-of-type(2)::before { content: "Churrasco"; }
+.menu-category:nth-of-type(1) .menu-table td:nth-of-type(3)::before { content: "Lomo"; }
+.menu-category:nth-of-type(1) .menu-table td:nth-of-type(4)::before { content: "Mechada"; }
+
+/* Tablas de Vienesas y Ases */
+.table-sizes td:nth-of-type(1)::before { content: "Estilo"; }
+.table-sizes td:nth-of-type(2)::before { content: "Tamaño M"; }
+.table-sizes td:nth-of-type(3)::before { content: "Tamaño L"; }
+.table-sizes td:nth-of-type(4)::before { content: "Tamaño XL"; }
+
+.menu-table td strong {
+    color: #fff;
 }
 
 /* Menu Grid Styles */
-.menu-grid {
+.menu-grid, .menu-grid-two-columns {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
-}
-
-.menu-grid-two-columns {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
-    gap: 3rem;
-}
-
-@media(max-width: 768px) {
-    .menu-grid-two-columns {
-        grid-template-columns: 1fr;
-    }
-    .brand-title {
-        font-size: 3.5rem;
-    }
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
 }
 
 .menu-item-card {
     background-color: #16161d;
-    padding: 1.5rem;
+    padding: 1.2rem;
     border-radius: 8px;
     border-left: 4px solid var(--secondary-color);
 }
@@ -332,6 +355,7 @@ body {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 0.5rem;
+    gap: 0.5rem;
 }
 
 .item-header h4 {
@@ -342,6 +366,7 @@ body {
 .item-header .price {
     font-weight: 700;
     color: var(--primary-color);
+    white-space: nowrap;
 }
 
 .menu-item-card p {
@@ -352,24 +377,109 @@ body {
 /* Footer */
 footer {
     background-color: #09090c;
-    padding: 3rem 0;
+    padding: 2.5rem 1rem;
     text-align: center;
     border-top: 1px solid #27272a;
 }
 
 .footer-content p {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     color: var(--text-muted);
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.8rem;
 }
 
 .footer-links a {
     color: var(--primary-color);
     text-decoration: none;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     font-weight: 600;
 }
 
-.footer-links a:hover {
-    text-decoration: underline;
+/* ==========================================
+   MEDIA QUERIES PARA PANTALLAS GRANDES 
+   (Vuelve a la vista de escritorio)
+   ========================================== */
+@media(min-width: 768px) {
+    .hero-buttons {
+        flex-direction: row;
+        justify-content: center;
+        gap: 0;
+    }
+    
+    .btn {
+        margin: 0.5rem;
+        width: auto;
+    }
+
+    .brand-title {
+        font-size: 5rem;
+    }
+
+    .info-bar {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        justify-content: space-around;
+        padding: 1.5rem 1rem;
+    }
+
+    .promos-grid {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .section-title {
+        font-size: 3rem;
+    }
+
+    /* Restaurar Tablas en Desktop */
+    .menu-table {
+        display: table;
+    }
+    .menu-table thead {
+        display: table-header-group;
+    }
+    .menu-table thead tr {
+        position: static;
+    }
+    .menu-table tbody {
+        display: table-row-group;
+    }
+    .menu-table tr {
+        display: table-row;
+        border: none;
+    }
+    .menu-table th, .menu-table td {
+        display: table-cell;
+        padding: 1rem 1.5rem;
+        text-align: left;
+        border-bottom: 1px solid #27272a;
+    }
+    .menu-table th {
+        background-color: #22222b;
+        color: var(--primary-color);
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+    }
+    .menu-table td {
+        padding-left: 1.5rem;
+        text-align: left;
+    }
+    .menu-table td::before {
+        display: none;
+    }
+    .table-sizes th, .table-sizes td {
+        text-align: center;
+    }
+    .table-sizes th:first-child, .table-sizes td:first-child {
+        text-align: left;
+    }
+
+    /* Grillas del Menú en Desktop */
+    .menu-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .menu-grid-two-columns {
+        grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+        gap: 3rem;
+    }
 }
